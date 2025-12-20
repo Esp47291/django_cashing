@@ -1,6 +1,6 @@
 # catalog/models.py
 from django.db import models
-from django.contrib.auth.models import User
+from django.conf import settings
 
 
 class Category(models.Model):
@@ -29,9 +29,9 @@ class Product(models.Model):
         help_text='Если отмечено — продукт виден всем. Если нет — только владельцу и модераторам.'
     )
     owner = models.ForeignKey(
-        User,
+        settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
-        related_name='products'
+        related_name='products', null=True, blank=True
     )
 
     class Meta:
